@@ -43,8 +43,6 @@
     var cartes = document.querySelectorAll('.card[data-artiste]');
     var annonce = document.getElementById('resultat-filtre');
 
-    filtres.hidden = false;
-
     boutons.forEach(function (bouton) {
       bouton.addEventListener('click', function () {
         var choix = bouton.getAttribute('data-filtre');

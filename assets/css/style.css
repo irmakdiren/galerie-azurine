@@ -24,6 +24,7 @@
   src: url("../fonts/instrument-serif-latin-400-normal.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
@@ -31,6 +32,7 @@
   src: url("../fonts/instrument-serif-latin-400-italic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
+  font-display: swap;
 }
 
 @font-face {
@@ -38,6 +40,7 @@
   src: url("../fonts/manrope-latin-400-normal.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
@@ -45,6 +48,7 @@
   src: url("../fonts/manrope-latin-600-normal.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
@@ -52,6 +56,7 @@
   src: url("../fonts/manrope-latin-700-normal.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
+  font-display: swap;
 }
 
 /* ---------- Base ---------- */
@@ -649,16 +654,17 @@ p {
 }
 
 /* ---------- Filtres de la collection ---------- */
+/* masqués sans JavaScript (boutons inutiles) ; affichés dès le premier rendu sinon */
 .filtres {
-  display: flex;
+  display: none;
   gap: 8px;
   margin-top: 28px;
   padding-bottom: 4px;
   overflow-x: auto;
 }
 
-.filtres[hidden] {
-  display: none;
+.js .filtres {
+  display: flex;
 }
 
 .filtre {
