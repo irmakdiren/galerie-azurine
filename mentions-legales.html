@@ -50,9 +50,9 @@
     </div>
   </header>
   <main id="contenu">
-    <section class="section">
+    <section class="section" aria-labelledby="titre-mentions">
       <div class="container texte-long">
-        <h1>Mentions légales</h1>
+        <h1 id="titre-mentions">Mentions légales et accessibilité</h1>
         <h2>Éditeur du site</h2>
         <p>Ce site est un projet étudiant réalisé dans le cadre de la Licence 3 à l'Université Côte d'Azur (Nice). La Galerie Azurine, ses artistes et ses coordonnées sont fictifs.</p>
         <h2>Hébergement</h2>
@@ -60,6 +60,10 @@
         <h2>Crédits</h2>
         <p>Les images des œuvres et des lieux ont été créées pour ce projet à l'aide d'un outil de génération d'images (Figma AI). Polices : Instrument Serif et Manrope, sous licence SIL Open Font License. Plan : © les contributeurs d'OpenStreetMap.</p>
         <p>Le numéro de téléphone affiché (04 65 71 18 52) est fictif : il appartient à une tranche réservée par l'Arcep aux œuvres de fiction et ne peut être attribué à aucun abonné.</p>
+        <h2 id="accessibilite">Déclaration d'accessibilité</h2>
+        <p>La Galerie Azurine veut que son site soit utilisable par toutes et tous : au clavier, avec un lecteur d'écran, avec un fort zoom ou sur un petit écran. Le site vise le niveau AA des Règles pour l'accessibilité des contenus Web (WCAG 2.1) du W3C.</p>
+        <p>Les 50 critères des niveaux A et AA ont été vérifiés le 6 décembre 2026 : tous sont respectés ou sans objet (le site ne contient ni vidéo ni son). Tests réalisés : validation W3C du HTML et du CSS, analyse automatique axe-core de chaque page en mobile et en desktop, audit Lighthouse, parcours complet au clavier, mesure des contrastes et affichage sur un écran de 320 pixels de large.</p>
+        <p>Vous rencontrez une difficulté ? Écrivez-nous à <a href="mailto:contact@galerie-azurine.fr">contact@galerie-azurine.fr</a> : nous vous transmettrons l'information sous une autre forme.</p>
         <h2>Données personnelles</h2>
         <p>Le formulaire d'inscription est une démonstration : aucune donnée n'est enregistrée ni transmise. Le site n'utilise ni cookies ni outil de mesure d'audience.</p>
       </div>
@@ -96,7 +100,10 @@
       </div>
       <div class="footer-bas">
         <p>© 2026 Galerie Azurine</p>
-        <p><a href="mentions-legales.html">Mentions légales et confidentialité</a></p>
+        <ul class="footer-liens">
+          <li><a href="plan-du-site.html">Plan du site</a></li>
+          <li><a href="mentions-legales.html">Mentions légales et accessibilité</a></li>
+        </ul>
       </div>
     </div>
   </footer>

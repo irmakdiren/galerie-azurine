@@ -1,0 +1,11 @@
+# Galerie Azurine — consignes pour les robots d'indexation
+# Toutes les pages publiques peuvent être explorées. La page de confirmation
+# d'inscription (merci.html) et la page 404 sont exclues de l'index par leur
+# balise <meta name="robots" content="noindex, follow">.
+# NB : les robots ne lisent robots.txt qu'à la racine d'un domaine. Sur GitHub Pages
+# (site de projet), ce fichier prendra effet avec un nom de domaine dédié ;
+# en attendant, le sitemap est à déclarer dans Google Search Console.
+User-agent: *
+Allow: /
+
+Sitemap: https://irmakdiren.github.io/galerie-azurine/sitemap.xml

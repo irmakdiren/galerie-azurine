@@ -491,6 +491,33 @@ h1 .surtitre {
   color: #CFC7B8;
 }
 
+.footer-liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Plan du site ---------- */
+.texte-long .lead {
+  margin-top: 16px;
+}
+
+.plan-liste {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.plan-liste li {
+  margin-top: 8px;
+}
+
+.plan-liste ul {
+  padding-left: 20px;
+}
+
 /* ---------- Accueil : hero ---------- */
 .hero {
   display: grid;
@@ -1071,6 +1098,10 @@ legend {
     display: flex;
     justify-content: space-between;
     gap: 20px;
+  }
+
+  .footer-liens {
+    margin-top: 0;
   }
 
   .formulaire {
