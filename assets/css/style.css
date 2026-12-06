@@ -69,6 +69,10 @@
 
 html {
   scroll-behavior: smooth;
+  /* L'en-tête reste visible au défilement (position: sticky) : on réserve sa hauteur
+     (69 px + marge) pour que l'élément qui reçoit le focus clavier ou la cible d'une
+     ancre ne soient jamais cachés dessous (WCAG 2.4.7 ; 2.4.11 en WCAG 2.2). */
+  scroll-padding-top: 85px;
 }
 
 body {
@@ -1124,6 +1128,11 @@ legend {
 
 /* ---------- Desktop ---------- */
 @media (min-width: 1024px) {
+  /* en-tête desktop : 89 px */
+  html {
+    scroll-padding-top: 105px;
+  }
+
   .container {
     padding: 0 80px;
   }
