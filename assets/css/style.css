@@ -164,6 +164,15 @@ p {
   color: #5B5B5B;
 }
 
+/* Surtitre intégré au titre H1 : le mot-clé principal fait partie du titre (SEO)
+   sans changer l'apparence de la maquette */
+h1 .surtitre {
+  display: block;
+  margin-bottom: 20px;
+  font-family: "Manrope", Arial, sans-serif;
+  line-height: 1.5;
+}
+
 .lead {
   font-size: 17px;
   line-height: 1.65;
