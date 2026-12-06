@@ -67,6 +67,23 @@
     });
   }
 
+  /* ---------- Carte OpenStreetMap : focus visible ----------
+     Quand le focus entre dans une iframe, le navigateur n'applique pas :focus à l'iframe
+     elle-même. On détecte ce passage (la fenêtre perd le focus au profit de l'iframe)
+     pour afficher le même contour de focus que sur le reste du site (WCAG 2.4.7). */
+  var carte = document.querySelector('.carte-plan');
+
+  if (carte) {
+    window.addEventListener('blur', function () {
+      window.setTimeout(function () {
+        carte.classList.toggle('carte-active', document.activeElement === carte);
+      }, 0);
+    });
+    window.addEventListener('focus', function () {
+      carte.classList.remove('carte-active');
+    });
+  }
+
   /* ---------- Formulaire d'inscription : messages d'erreur accessibles ----------
      Sans JavaScript, la validation native du navigateur (attribut required) reste active.
      Avec JavaScript, chaque erreur est écrite sous le champ concerné, reliée au champ

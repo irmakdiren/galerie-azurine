@@ -100,7 +100,8 @@ a:hover {
 a:focus,
 button:focus,
 input:focus,
-iframe:focus {
+iframe:focus,
+.carte-plan.carte-active {
   outline: 3px solid #2340A0;
   outline-offset: 2px;
 }
