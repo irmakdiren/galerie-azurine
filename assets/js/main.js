@@ -1,4 +1,4 @@
-/* Galerie Azurine — interactions (menu mobile, filtres, confirmation) */
+/* Galerie Azurine — interactions (menu mobile, filtres, formulaire, confirmation) */
 (function () {
   'use strict';
 
@@ -64,6 +64,93 @@
           annonce.textContent = visibles + ' œuvre' + (visibles > 1 ? 's' : '') + ' affichée' + (visibles > 1 ? 's' : '');
         }
       });
+    });
+  }
+
+  /* ---------- Formulaire d'inscription : messages d'erreur accessibles ----------
+     Sans JavaScript, la validation native du navigateur (attribut required) reste active.
+     Avec JavaScript, chaque erreur est écrite sous le champ concerné, reliée au champ
+     (aria-describedby, aria-invalid) et le focus est placé sur le premier champ à corriger. */
+  var formulaire = document.getElementById('inscription');
+
+  if (formulaire) {
+    var messages = {
+      prenom: 'Indiquez votre prénom.',
+      nom: 'Indiquez votre nom.',
+      email: 'Indiquez votre adresse e-mail.',
+      consentement: 'Cochez cette case pour confirmer votre inscription.'
+    };
+    var formatEmail = "L'adresse e-mail doit contenir « @ » suivi d'un nom de domaine, par exemple : prenom.nom@exemple.fr.";
+    var champs = formulaire.querySelectorAll('input[required]');
+
+    formulaire.setAttribute('novalidate', '');
+
+    var verifier = function (champ) {
+      if (champ.type === 'checkbox') {
+        return champ.checked ? '' : messages[champ.id];
+      }
+      if (champ.value.trim() === '') {
+        return messages[champ.id];
+      }
+      if (champ.validity.typeMismatch) {
+        return formatEmail;
+      }
+      return '';
+    };
+
+    var afficher = function (champ, texte) {
+      var idErreur = 'erreur-' + champ.id;
+      var erreur = document.getElementById(idErreur);
+      var aide = champ.getAttribute('data-aide') || '';
+
+      if (texte) {
+        if (!erreur) {
+          erreur = document.createElement('p');
+          erreur.className = 'champ-erreur';
+          erreur.id = idErreur;
+          (champ.type === 'checkbox' ? champ.parentNode : champ).insertAdjacentElement('afterend', erreur);
+        }
+        erreur.textContent = 'Erreur : ' + texte;
+        champ.setAttribute('aria-invalid', 'true');
+        champ.setAttribute('aria-describedby', (idErreur + ' ' + aide).trim());
+      } else {
+        if (erreur) {
+          erreur.remove();
+        }
+        champ.removeAttribute('aria-invalid');
+        if (aide) {
+          champ.setAttribute('aria-describedby', aide);
+        } else {
+          champ.removeAttribute('aria-describedby');
+        }
+      }
+    };
+
+    champs.forEach(function (champ) {
+      champ.setAttribute('data-aide', champ.getAttribute('aria-describedby') || '');
+      /* Correction en direct : le message disparaît dès que le champ est valide */
+      champ.addEventListener(champ.type === 'checkbox' ? 'change' : 'input', function () {
+        if (champ.getAttribute('aria-invalid') === 'true') {
+          afficher(champ, verifier(champ));
+        }
+      });
+    });
+
+    formulaire.addEventListener('submit', function (event) {
+      var premier = null;
+
+      champs.forEach(function (champ) {
+        var texte = verifier(champ);
+        afficher(champ, texte);
+        if (texte && !premier) {
+          premier = champ;
+        }
+      });
+
+      if (premier) {
+        event.preventDefault();
+        premier.focus();
+      }
     });
   }
 
