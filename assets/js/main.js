@@ -33,6 +33,15 @@
         setOpen(false);
       });
     });
+
+    /* Le menu se referme quand le focus clavier le quitte : ouvert, il couvrirait
+       le contenu qui reçoit le focus (WCAG 2.4.7) */
+    nav.addEventListener('focusout', function (event) {
+      var suivant = event.relatedTarget;
+      if (nav.classList.contains('is-open') && suivant && !nav.contains(suivant) && suivant !== toggle) {
+        setOpen(false);
+      }
+    });
   }
 
   /* ---------- Filtres de la collection ---------- */
