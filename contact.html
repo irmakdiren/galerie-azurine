@@ -50,25 +50,27 @@
             <div><dt>Contact</dt><dd>Lucien Ferrand</dd></div>
           </dl>
           <iframe class="carte-plan" src="https://www.openstreetmap.org/export/embed.html?bbox=7.2790%2C43.6970%2C7.2890%2C43.7020&amp;layer=mapnik&amp;marker=43.6995%2C7.2840" title="Plan d'accès : 14 rue Bonaparte, Nice" loading="lazy"></iframe>
-          <p><a href="https://www.openstreetmap.org/?mlat=43.6995&amp;mlon=7.2840#map=17/43.6995/7.2840">Voir le plan en grand →</a></p>
+          <p><a href="https://www.openstreetmap.org/?mlat=43.6995&amp;mlon=7.2840#map=17/43.6995/7.2840">Voir le plan en grand sur OpenStreetMap <span aria-hidden="true">→</span></a></p>
         </div>
 
         <form class="formulaire" id="inscription" action="merci.html" method="get" aria-labelledby="titre-inscription">
           <h2 id="titre-inscription">Inscription gratuite</h2>
           <p class="texte-gris">Nouvelles œuvres, invitations aux vernissages, rencontres avec les artistes : recevez-les en premier.</p>
+          <p class="champ-note">Les champs suivis d'un astérisque (<span class="obligatoire">*</span>) sont obligatoires.</p>
           <div class="champs-duo">
             <div class="champ">
-              <label for="prenom">Prénom</label>
+              <label for="prenom">Prénom <span class="obligatoire" aria-hidden="true">*</span></label>
               <input id="prenom" name="prenom" type="text" autocomplete="given-name" placeholder="Votre prénom" required>
             </div>
             <div class="champ">
-              <label for="nom">Nom</label>
+              <label for="nom">Nom <span class="obligatoire" aria-hidden="true">*</span></label>
               <input id="nom" name="nom" type="text" autocomplete="family-name" placeholder="Votre nom" required>
             </div>
           </div>
           <div class="champ">
-            <label for="email">Adresse e-mail</label>
-            <input id="email" name="email" type="email" autocomplete="email" placeholder="exemple@mail.fr" required>
+            <label for="email">Adresse e-mail <span class="obligatoire" aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="exemple@mail.fr" aria-describedby="aide-email" required>
+            <p class="champ-aide" id="aide-email">Format attendu : prenom.nom@exemple.fr</p>
           </div>
           <fieldset>
             <legend class="champ-legende">Je souhaite recevoir</legend>
@@ -78,7 +80,7 @@
               <label class="case"><input type="checkbox" name="interet" value="vernissages" checked> Vernissages</label>
             </div>
           </fieldset>
-          <label class="case case-petit"><input type="checkbox" name="consentement" value="oui" required> J'accepte que mes données soient utilisées pour recevoir les informations de la galerie. Désinscription possible à tout moment.</label>
+          <label class="case case-petit"><input type="checkbox" name="consentement" value="oui" required> J'accepte que mes données soient utilisées pour recevoir les informations de la galerie. Désinscription possible à tout moment. <span class="obligatoire" aria-hidden="true">*</span></label>
           <button class="btn btn-action btn-bloc" type="submit">Je m'inscris gratuitement</button>
         </form>
       </div>
@@ -91,14 +93,14 @@
           <p class="footer-marque">Galerie Azurine</p>
           <p>Galerie d'art à Nice — peinture expressionniste et méditerranéenne.</p>
         </div>
-        <div>
-          <h2 class="footer-titre">Explorer</h2>
+        <nav aria-labelledby="pied-explorer">
+          <h2 class="footer-titre" id="pied-explorer">Explorer</h2>
           <ul class="footer-liste">
             <li><a href="collection.html">Collection</a></li>
             <li><a href="expositions.html">Expositions</a></li>
             <li><a href="galerie.html">La galerie</a></li>
           </ul>
-        </div>
+        </nav>
         <div>
           <h2 class="footer-titre">Visiter</h2>
           <address>
