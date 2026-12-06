@@ -683,13 +683,14 @@ h1 .surtitre {
 }
 
 /* ---------- Filtres de la collection ---------- */
-/* masqués sans JavaScript (boutons inutiles) ; affichés dès le premier rendu sinon */
+/* masqués sans JavaScript (boutons inutiles) ; affichés dès le premier rendu sinon.
+   Sur petit écran, les boutons passent à la ligne : aucun filtre caché hors de l'écran
+   (WCAG 1.4.10 et 1.4.12). */
 .filtres {
   display: none;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: 28px;
-  padding-bottom: 4px;
-  overflow-x: auto;
 }
 
 .js .filtres {
